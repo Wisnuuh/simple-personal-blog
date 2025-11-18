@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, nord;
+}
+
+@theme {
+    --animate-fade-out: fade-out 4s ease-in-out forwards;
+ 
+    @keyframes fade-out {
+        0%, 70% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+}
+
+@utility navbar {
+    @apply justify-between;
+    @apply px-2;
+    @apply lg:px-16;
+}
